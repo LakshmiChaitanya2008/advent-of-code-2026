@@ -23,13 +23,18 @@ public class Day1 {
         //     int id = sc.nextInt();
         //     freq.put(id, freq.getOrDefault(id, 0) + 1);
         // }
-        //
+
         ArrayList<Map.Entry<Integer, Integer>> list = new ArrayList<>(freq.entrySet());
 
         list.sort((a, b) -> b.getValue() - a.getValue());
 
-        long mul = list.get(0).getKey() * list.get(1).getKey() * list.get(2).getKey();
+        long mostCommon = list.get(0).getKey() * list.get(1).getKey() * list.get(2).getKey();
 
-        System.out.println(mul);
+        list.sort((a, b) -> a.getValue() - b.getValue());
+
+        long leastCommon = list.get(0).getKey() * list.get(1).getKey() * list.get(2).getKey();
+
+        System.out.println(leastCommon);
+        System.out.println(mostCommon);
     }
 }
